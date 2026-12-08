@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- いちばん短いブラウザの例。リポジトリの直下で簡単なサーバーを立てて（例：npx http-server .）、/models/nmr-assign/examples/browser.html を開く。 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>NMR 帰属の候補（例）</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem; max-width: 52rem; line-height: 1.6; }
+  textarea, input { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; }
+  table { border-collapse: collapse; margin: .5rem 0 1rem; }
+  td, th { border: 1px solid #ccc; padding: .2rem .6rem; text-align: left; }
+</style>
+</head>
+<body>
+<h1>NMR 帰属の候補（例）</h1>
+<label>構造（SMILES）<input id="smi" value="CCOC(C)=O"></label>
+<label>¹³C<textarea id="c13" rows="2">171.36, 60.49, 21.04, 14.19</textarea></label>
+<label>¹H<textarea id="h1" rows="2">4.12 (q, J = 7.1 Hz, 2H), 2.05 (s, 3H), 1.26 (t, J = 7.1 Hz, 3H)</textarea></label>
+<label>HSQC（1 行に 1 つ、¹³C と ¹H）<textarea id="hsqc" rows="3"></textarea></label>
+<button id="go" disabled>読み込み中…</button>
+<div id="out"></div>
+
+<script src="../../../vendor/rdkit/RDKit_minimal.js"></script>
+<script src="../js/molgroups.js"></script>
+<script src="../js/student.js"></script>
+<script src="../js/envpred.js"></script>
+<script src="../js/predict.js"></script>
+<script src="../js/peaks.js"></script>
+<script src="../js/assign.js"></script>
+<script src="../js/hsqc.js"></script>
+<script src="../js/core.js"></script>
+<script src="../js/nmr_assign.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  Promise.all([initRDKitModule({ locateFile: f => '../../../vendor/rdkit/' + f }), NMRAssignModel.load('../weights/')]).then(([RDKit, M]) => {
+    $('go').disabled = false; $('go').textContent = '帰属の案を出す';
+    $('go').onclick = async () => {
+      const smi = $('smi').value.trim();
+      try {
+        let p = M.predict(RDKit, smi);
+        if (p.needEnv) { $('out').textContent = '基準の予測器を読み込み中…'; await M.loadEnv(); p = M.predict(RDKit, smi); }
+        const r = M.assign(RDKit, smi, { c13: $('c13').value, h1: $('h1').value, hsqc: $('hsqc').value });
+        let html = '<h2>予測</h2><table><tr><th>組</th><th>原子</th><th>予測 / ppm</th></tr>' +
+          p.groups.map(g => `<tr><td>${g.id}</td><td>${g.atoms.join(', ')}</td><td>${g.pred.toFixed(2)} ± ${g.scale.toFixed(2)}</td></tr>`).join('') + '</table>';
+        for (const n of r.notes) html += `<p>注意：${esc(n)}</p>`;
+        for (const b of r.blocks) {
+          html += `<h2>${esc(b.title)}</h2><table><tr><th>順位</th><th>点</th><th>帰属</th></tr>` +
+            b.solutions.slice(0, 5).map(s => `<tr><td>${s.rank}</td><td>${s.cost.toFixed(2)}</td><td>${Object.entries(s.a).map(([g, ids]) => (b.marks[g] ? '<b>' + g + '</b>' : g) + '→' + (ids.length ? ids.join('+') : '観測されない')).join('　')}</td></tr>`).join('') +
+            '</table><p>太字は有力（余裕 4 以上）の組。</p>';
+        }
+        $('out').innerHTML = html;
+      } catch (e) { $('out').textContent = e.message; }
+    };
+  });
+</script>
+</body>
+</html>

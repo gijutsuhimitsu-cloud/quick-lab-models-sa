@@ -1,0 +1,327 @@
+{
+ "name": "student_rank_v3",
+ "made": "2026-12-08",
+ "lineage": "sa（NMRShiftDB2 の実測と、NMRShiftDB2 で学習した NMRNet++ の予測から学習。ShiftDB-Lit の構造の 3 割に NMRNet++ の予測を付けた件を、教師の値だけの件として足した。継承つき・OSS で出す）",
+ "format": "float32 little-endian",
+ "elements": [
+  "H",
+  "C",
+  "O",
+  "N",
+  "S",
+  "Cl",
+  "F",
+  "P"
+ ],
+ "features": 38,
+ "layers": 8,
+ "hidden": 192,
+ "head": 64,
+ "norm": {
+  "13C": [
+   100.0,
+   50.0
+  ],
+  "1H": [
+   4.0,
+   2.5
+  ]
+ },
+ "scale": {
+  "c": 1.1265,
+  "hC": 0.124,
+  "hX": 1.1727
+ },
+ "scale_note": "校正の件の外れの 68 % 点（ppm）",
+ "scale_n": {
+  "c": 13356,
+  "hC": 6335,
+  "hX": 238
+ },
+ "params": 623682,
+ "bytes": 2494728,
+ "sha256": "236591577712c4b34ab4b396242a059e5b30b4e5ba54ec7f203cb69d312a3713",
+ "toc": [
+  {
+   "name": "W_in",
+   "shape": [
+    38,
+    192
+   ],
+   "offset": 0
+  },
+  {
+   "name": "b_in",
+   "shape": [
+    192
+   ],
+   "offset": 7296
+  },
+  {
+   "name": "Ws0",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 7488
+  },
+  {
+   "name": "Wn0",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 44352
+  },
+  {
+   "name": "b0",
+   "shape": [
+    192
+   ],
+   "offset": 81216
+  },
+  {
+   "name": "Ws1",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 81408
+  },
+  {
+   "name": "Wn1",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 118272
+  },
+  {
+   "name": "b1",
+   "shape": [
+    192
+   ],
+   "offset": 155136
+  },
+  {
+   "name": "Ws2",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 155328
+  },
+  {
+   "name": "Wn2",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 192192
+  },
+  {
+   "name": "b2",
+   "shape": [
+    192
+   ],
+   "offset": 229056
+  },
+  {
+   "name": "Ws3",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 229248
+  },
+  {
+   "name": "Wn3",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 266112
+  },
+  {
+   "name": "b3",
+   "shape": [
+    192
+   ],
+   "offset": 302976
+  },
+  {
+   "name": "Ws4",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 303168
+  },
+  {
+   "name": "Wn4",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 340032
+  },
+  {
+   "name": "b4",
+   "shape": [
+    192
+   ],
+   "offset": 376896
+  },
+  {
+   "name": "Ws5",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 377088
+  },
+  {
+   "name": "Wn5",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 413952
+  },
+  {
+   "name": "b5",
+   "shape": [
+    192
+   ],
+   "offset": 450816
+  },
+  {
+   "name": "Ws6",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 451008
+  },
+  {
+   "name": "Wn6",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 487872
+  },
+  {
+   "name": "b6",
+   "shape": [
+    192
+   ],
+   "offset": 524736
+  },
+  {
+   "name": "Ws7",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 524928
+  },
+  {
+   "name": "Wn7",
+   "shape": [
+    192,
+    192
+   ],
+   "offset": 561792
+  },
+  {
+   "name": "b7",
+   "shape": [
+    192
+   ],
+   "offset": 598656
+  },
+  {
+   "name": "W1_0",
+   "shape": [
+    192,
+    64
+   ],
+   "offset": 598848
+  },
+  {
+   "name": "b1_0",
+   "shape": [
+    64
+   ],
+   "offset": 611136
+  },
+  {
+   "name": "w2_0",
+   "shape": [
+    64,
+    1
+   ],
+   "offset": 611200
+  },
+  {
+   "name": "b2_0",
+   "shape": [
+    1
+   ],
+   "offset": 611264
+  },
+  {
+   "name": "W1_1",
+   "shape": [
+    192,
+    64
+   ],
+   "offset": 611265
+  },
+  {
+   "name": "b1_1",
+   "shape": [
+    64
+   ],
+   "offset": 623553
+  },
+  {
+   "name": "w2_1",
+   "shape": [
+    64,
+    1
+   ],
+   "offset": 623617
+  },
+  {
+   "name": "b2_1",
+   "shape": [
+    1
+   ],
+   "offset": 623681
+  }
+ ],
+ "training": {
+  "condition": "s4_192x8d_lit30_e300",
+  "best_epoch": 299,
+  "test_mae_atoms": {
+   "13C": 1.0392,
+   "1H": 0.1286
+  },
+  "tool": "gpu/colab_student.py",
+  "kw": {
+   "cond": "rank",
+   "D": 192,
+   "L": 8,
+   "HD": 64,
+   "epochs": 300,
+   "seed": 0,
+   "drop": 0.05,
+   "bs": 256,
+   "lr": 0.002,
+   "wd": 1e-05
+  },
+  "lit_frac": 0.3
+ }
+}
